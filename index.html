@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Psychology Study</title>
+  <meta name="description" content="A personal app for studying psychology, from the basics to specializations.">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1d22" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation: a sidebar on a computer, a bar at the bottom on a phone. -->
+  <nav class="nav" aria-label="Main">
+    <div class="brand">ψ <span>Psychology Study</span></div>
+    <a href="#/home" data-nav="home"><span class="ico" aria-hidden="true">⌂</span><span>Home</span></a>
+    <a href="#/learn" data-nav="learn"><span class="ico" aria-hidden="true">▤</span><span>Learn</span></a>
+    <a href="#/review" data-nav="review"><span class="ico" aria-hidden="true">↻</span><span>Review</span><b class="badge" id="due-badge" hidden></b></a>
+    <a href="#/glossary" data-nav="glossary"><span class="ico" aria-hidden="true">Aa</span><span>Glossary</span></a>
+    <a href="#/books" data-nav="books"><span class="ico" aria-hidden="true">❑</span><span>Books</span></a>
+    <a href="#/progress" data-nav="progress"><span class="ico" aria-hidden="true">▲</span><span>Progress</span></a>
+  </nav>
+
+  <!-- Every page is drawn inside <main> by the JavaScript in js/views/. -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- Pop-up that shows a key term's definition when you tap it. -->
+  <div class="term-sheet" id="term-sheet" role="dialog" aria-modal="false" aria-labelledby="term-sheet-title" hidden>
+    <button class="close" data-close-term aria-label="Close">×</button>
+    <h3 id="term-sheet-title"></h3>
+    <p class="def"></p>
+    <p class="from"></p>
+  </div>
+
+  <!-- Load order matters: core first, then content, then pages, then start. -->
+  <script src="js/core.js"></script>
+  <script src="js/srs.js"></script>
+  <script src="content/curriculum.js"></script>
+  <script src="content/books.js"></script>
+  <script src="content/lessons/l1-what-is-psychology.js"></script>
+  <script src="content/lessons/l1-research-methods.js"></script>
+  <script src="content/lessons/l1-learning.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/learn.js"></script>
+  <script src="js/views/lesson.js"></script>
+  <script src="js/views/quiz.js"></script>
+  <script src="js/views/review.js"></script>
+  <script src="js/views/glossary.js"></script>
+  <script src="js/views/books.js"></script>
+  <script src="js/views/progress.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
